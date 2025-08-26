@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gemini-fastapi-chatbot"
+version = "0.1.0"
+description = "A modular FastAPI chatbot using Google's Gemini API with a minimal UI"
+readme = "README.md"
+authors = [{ name = "Your Name" }]
+requires-python = ">=3.10"
+dependencies = [
+	"fastapi==0.111.0",
+	"uvicorn[standard]==0.30.1",
+	"google-generativeai==0.7.2",
+	"pydantic-settings==2.4.0",
+	"python-dotenv==1.0.1",
+	"jinja2==3.1.4",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "httpx", "ruff"]
+
+[project.scripts]
+start = "uvicorn app.main:app --host 0.0.0.0 --port 8000" 
